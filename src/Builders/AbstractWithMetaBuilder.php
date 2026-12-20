@@ -172,7 +172,7 @@ abstract class AbstractWithMetaBuilder extends AbstractBuilder
         if (!$this->model instanceof WithMetaModelInterface) {
             throw new MetaNotSupportedException(sprintf(
                 'Model %s must be implement %s',
-                get_class($this->model),
+                $this->model::class,
                 WithMetaModelInterface::class
             ));
         }

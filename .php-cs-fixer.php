@@ -26,7 +26,7 @@ return $config
     ->setRiskyAllowed(true)
     ->setRules([
         '@PSR12' => true,
-        '@PHP81Migration' => true,
+        '@PHP8x1Migration' => true,
         'strict_param' => true,
         'declare_strict_types' => false,
         'array_syntax' => ['syntax' => 'short'],
