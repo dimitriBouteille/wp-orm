@@ -42,7 +42,7 @@
     "phpunit/phpunit": "^12.5",
     "rector/rector": "2.9.7",
     "phpstan/extension-installer": "1.4.3",
-    "szepeviktor/phpstan-wordpress": "2.0.3",
+    "szepeviktor/phpstan-wordpress": "2.0.4",
     "friendsofphp/php-cs-fixer": "3.95.33",
     "phpstan/phpstan": "2.4.0",
     "roots/wordpress": "7.2",
