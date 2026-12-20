@@ -92,7 +92,7 @@ abstract class AbstractCommand
             \WP_CLI::log(sprintf(
                 '%s: %s',
                 $event->method === 'down' ? 'Rolling back' : 'Migrating',
-                $event->name ?? get_class($event->migration)
+                $event->name ?? $event->migration::class
             ));
         });
 
@@ -104,7 +104,7 @@ abstract class AbstractCommand
             \WP_CLI::log(sprintf(
                 '%s: %s (%.2fms)',
                 $event->method === 'down' ? 'Rolled back' : 'Migrated',
-                $event->name ?? get_class($event->migration),
+                $event->name ?? $event->migration::class,
                 (microtime(true) - self::$startedAt) * 1000
             ));
         });

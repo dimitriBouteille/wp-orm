@@ -7,7 +7,6 @@
  */
 
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\SetList;
 use Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector;
 use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 
@@ -22,9 +21,7 @@ return RectorConfig::configure()
     ->withPreparedSets(
         codeQuality: true,
     )
-    ->withSets([
-        SetList::PHP_82,
-    ])
+    ->withPhpSets(php82: true)
     ->withSkip([
         SafeDeclareStrictTypesRector::class,
     ]);

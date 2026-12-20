@@ -18,7 +18,8 @@ use Dbout\WpOrm\Orm\AbstractModel;
  * @method mixed getOptionValue()
  * @method Option setAutoload(string|YesNo $autoload)
  * @method string getAutoload()
- * @method static OptionBuilder query()
+ * @method static OptionBuilder<static> query()
+ * @method static OptionBuilder<static> where($column, $operator = null, $value = null, $boolean = 'and') Add a basic where clause to the query.
  */
 class Option extends AbstractModel
 {
@@ -54,10 +55,13 @@ class Option extends AbstractModel
 
     /**
      * @inheritDoc
+     * @return OptionBuilder<static>
      */
     public function newEloquentBuilder($query): OptionBuilder
     {
-        return new OptionBuilder($query);
+        /** @var OptionBuilder<static> $builder */
+        $builder = new OptionBuilder($query);
+        return $builder;
     }
 
     /**

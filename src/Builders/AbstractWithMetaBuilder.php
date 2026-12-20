@@ -14,6 +14,11 @@ use Dbout\WpOrm\Orm\AbstractModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 
+/**
+ * @template TModel of Model
+ *
+ * @extends AbstractBuilder<TModel>
+ */
 abstract class AbstractWithMetaBuilder extends AbstractBuilder
 {
     /**
@@ -43,13 +48,19 @@ abstract class AbstractWithMetaBuilder extends AbstractBuilder
 
     /**
      * @inheritDoc
+     *
+     * @template TModelNew of Model
+     *
+     * @param TModelNew $model
      * @throws \Exception
+     * @return static<TModelNew>
      */
     public function setModel(Model $model): self
     {
-        parent::setModel($model);
-        $this->initMeta();
-        return $this;
+        $builder = parent::setModel($model);
+        $builder->initMeta();
+
+        return $builder;
     }
 
     /**
@@ -172,7 +183,7 @@ abstract class AbstractWithMetaBuilder extends AbstractBuilder
         if (!$this->model instanceof WithMetaModelInterface) {
             throw new MetaNotSupportedException(sprintf(
                 'Model %s must be implement %s',
-                get_class($this->model),
+                $this->model::class,
                 WithMetaModelInterface::class
             ));
         }

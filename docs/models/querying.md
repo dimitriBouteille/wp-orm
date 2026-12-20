@@ -114,5 +114,23 @@ $posts = Post::query()
 
 See [the Eloquent documentation](https://laravel.com/docs/13.x/eloquent#retrieving-models) to learn more.
 
+## Static analysis
+
+The builders are generic: [PHPStan](https://phpstan.org) and your IDE know the model returned by a query, without `@var` annotations.
+
+```php
+use App\Models\Product;
+
+Product::query();                                                // PostBuilder<Product>
+Product::query()->whereStatus('publish')->get();                 // Collection<int, Product>
+Product::query()->whereStatus('publish')->orderBy('ID')->first(); // Product|null
+```
+
+A few cases are not covered:
+
+- The `findOneBy*` methods return the base model, e.g. `Post|null` for `Product::findOneByName()`.
+- The models without a dedicated builder (`TermTaxonomy`, the meta models) lose their type after a method of the query builder such as `orderBy()` or `whereIn()`.
+- A custom builder must declare its model with `@extends`, see [Custom models](custom-models.md#add-metas).
+
 > [!NOTE]
 > The built-in builders select `table.*` by default, so that the joins (e.g. the [meta filters](metas.md#filter-by-meta)) do not override the columns of the model. Use `addSelect()` to add columns.

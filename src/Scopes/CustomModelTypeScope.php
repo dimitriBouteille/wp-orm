@@ -23,7 +23,7 @@ class CustomModelTypeScope implements Scope
         if (!$model instanceof CustomModelTypeInterface) {
             throw new WpOrmException(sprintf(
                 'The object %s must be implement %s.',
-                get_class($model),
+                $model::class,
                 CustomModelTypeInterface::class
             ));
         }

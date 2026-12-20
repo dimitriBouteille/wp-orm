@@ -9,11 +9,16 @@ namespace Dbout\WpOrm\Builders;
 use Dbout\WpOrm\Models\Post;
 use Illuminate\Database\Eloquent\Collection;
 
+/**
+ * @template TModel of Post = Post
+ *
+ * @extends AbstractWithMetaBuilder<TModel>
+ */
 class PostBuilder extends AbstractWithMetaBuilder
 {
     /**
      * @param string $type
-     * @return Collection
+     * @return Collection<int, TModel>
      */
     public function findAllByType(string $type): Collection
     {
