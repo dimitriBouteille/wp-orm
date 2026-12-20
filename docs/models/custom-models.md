@@ -82,8 +82,12 @@ The meta table must have the `meta_key` and `meta_value` columns, and a column w
 ```php
 namespace App\Builders;
 
+use App\Models\Order;
 use Dbout\WpOrm\Builders\AbstractWithMetaBuilder;
 
+/**
+ * @extends AbstractWithMetaBuilder<Order>
+ */
 class OrderBuilder extends AbstractWithMetaBuilder
 {
 }
@@ -100,6 +104,9 @@ use Dbout\WpOrm\Concerns\HasMetas;
 use Dbout\WpOrm\MetaMappingConfig;
 use Dbout\WpOrm\Orm\AbstractModel;
 
+/**
+ * @method static OrderBuilder query()
+ */
 class Order extends AbstractModel implements WithMetaModelInterface
 {
     use HasMetas;
@@ -126,6 +133,9 @@ $order->setMeta('tracking_number', 'XY123');
 
 Order::query()->addMetaToFilter('tracking_number', 'XY123')->get();
 ```
+
+> [!TIP]
+> The `@extends` and `@method` annotations are optional at runtime. They give the model type to PHPStan and to your IDE, see [Static analysis](querying.md#static-analysis).
 
 ## Custom post type
 

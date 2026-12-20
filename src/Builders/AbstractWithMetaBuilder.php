@@ -14,6 +14,11 @@ use Dbout\WpOrm\Orm\AbstractModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 
+/**
+ * @template TModel of Model
+ *
+ * @extends AbstractBuilder<TModel>
+ */
 abstract class AbstractWithMetaBuilder extends AbstractBuilder
 {
     /**
@@ -43,13 +48,19 @@ abstract class AbstractWithMetaBuilder extends AbstractBuilder
 
     /**
      * @inheritDoc
+     *
+     * @template TModelNew of Model
+     *
+     * @param TModelNew $model
      * @throws \Exception
+     * @return static<TModelNew>
      */
     public function setModel(Model $model): self
     {
-        parent::setModel($model);
-        $this->initMeta();
-        return $this;
+        $builder = parent::setModel($model);
+        $builder->initMeta();
+
+        return $builder;
     }
 
     /**

@@ -3,3 +3,6 @@
 
 # Keep the documentation out of the Composer package
 /docs export-ignore
+
+# Keep the development tools out of the Composer package
+/tools export-ignore

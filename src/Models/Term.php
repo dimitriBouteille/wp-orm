@@ -17,7 +17,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @method Term setSlug(?string $slug)
  * @method int|null getTermGroup()
  * @method Term setTermGroup(?int $group)
- * @method static TermBuilder query()
+ * @method static TermBuilder<static> query()
+ * @method static TermBuilder<static> where($column, $operator = null, $value = null, $boolean = 'and') Add a basic where clause to the query.
  *
  * @property-read TermTaxonomy|null $termTaxonomy
  */
@@ -64,9 +65,12 @@ class Term extends AbstractModel
 
     /**
      * @inheritDoc
+     * @return TermBuilder<static>
      */
     public function newEloquentBuilder($query): TermBuilder
     {
-        return new TermBuilder($query);
+        /** @var TermBuilder<static> $builder */
+        $builder = new TermBuilder($query);
+        return $builder;
     }
 }
