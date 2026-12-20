@@ -40,11 +40,11 @@
   "require-dev": {
     "illuminate/filesystem": "^13.0",
     "phpunit/phpunit": "^12.5",
-    "rector/rector": "2.4.1",
+    "rector/rector": "2.9.7",
     "phpstan/extension-installer": "1.4.3",
     "szepeviktor/phpstan-wordpress": "2.0.3",
-    "friendsofphp/php-cs-fixer": "3.94.2",
-    "phpstan/phpstan": "2.1.46",
+    "friendsofphp/php-cs-fixer": "3.95.33",
+    "phpstan/phpstan": "2.4.0",
     "roots/wordpress": "7.2",
     "wp-phpunit/wp-phpunit": "^7.2",
     "wp-cli/wp-cli": "^2.12"
