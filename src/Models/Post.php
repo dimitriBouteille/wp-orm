@@ -60,7 +60,8 @@ use Illuminate\Support\Collection;
  * @method int|null getPostParent()
  * @method Post setPostAuthor(?int $authorId)
  * @method int|null getPostAuthor()
- * @method static PostBuilder query()
+ * @method static PostBuilder<static> query()
+ * @method static PostBuilder<static> where($column, $operator = null, $value = null, $boolean = 'and') Add a basic where clause to the query.
  *
  * @property-read User|null $author
  * @property-read Collection<PostMeta> $metas
@@ -147,10 +148,13 @@ class Post extends AbstractModel implements WithMetaModelInterface
 
     /**
      * @inheritDoc
+     * @return PostBuilder<static>
      */
     public function newEloquentBuilder($query): PostBuilder
     {
-        return new PostBuilder($query);
+        /** @var PostBuilder<static> $builder */
+        $builder = new PostBuilder($query);
+        return $builder;
     }
 
     /**

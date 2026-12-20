@@ -40,7 +40,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method int|null getCommentPostID()
  * @method Comment setCommentParent(?int $parentId)
  * @method int|null getCommentParent()
- * @method static CommentBuilder query()
+ * @method static CommentBuilder<static> query()
+ * @method static CommentBuilder<static> where($column, $operator = null, $value = null, $boolean = 'and') Add a basic where clause to the query.
  *
  * @property-read User|null $user
  * @property-read Post|null $post
@@ -114,10 +115,13 @@ class Comment extends AbstractModel
 
     /**
      * @inheritDoc
+     * @return CommentBuilder<static>
      */
     public function newEloquentBuilder($query): CommentBuilder
     {
-        return new CommentBuilder($query);
+        /** @var CommentBuilder<static> $builder */
+        $builder = new CommentBuilder($query);
+        return $builder;
     }
 
     /**

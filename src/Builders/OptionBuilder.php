@@ -8,6 +8,11 @@ namespace Dbout\WpOrm\Builders;
 
 use Dbout\WpOrm\Models\Option;
 
+/**
+ * @template TModel of Option = Option
+ *
+ * @extends AbstractBuilder<TModel>
+ */
 class OptionBuilder extends AbstractBuilder
 {
     /**

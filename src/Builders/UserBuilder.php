@@ -8,6 +8,11 @@ namespace Dbout\WpOrm\Builders;
 
 use Dbout\WpOrm\Models\User;
 
+/**
+ * @template TModel of User = User
+ *
+ * @extends AbstractWithMetaBuilder<TModel>
+ */
 class UserBuilder extends AbstractWithMetaBuilder
 {
     /**
