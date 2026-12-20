@@ -71,6 +71,8 @@
     "rector": "vendor/bin/rector process src --dry-run",
     "fix:rector": "vendor/bin/rector process src",
     "phpstan": "vendor/bin/phpstan analyse -c phpstan.neon",
+    "generate:builder-methods": "@php tools/generate-builder-methods.php",
+    "check:builder-methods": "@php tools/generate-builder-methods.php --check",
     "test:unit": "vendor/bin/phpunit --no-coverage",
     "test:unit:coverage": "vendor/bin/phpunit",
     "test:wordPress": "vendor/bin/phpunit -c phpunit-wp.xml --no-coverage",

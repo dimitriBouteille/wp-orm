@@ -35,7 +35,8 @@ use Illuminate\Support\Collection;
  * @method User setUserStatus(int $status)
  * @method string|null getDisplayName()
  * @method User setDisplayName(?string $name)
- * @method static UserBuilder query()
+ * @method static UserBuilder<static> query()
+ * @method static UserBuilder<static> where($column, $operator = null, $value = null, $boolean = 'and') Add a basic where clause to the query.
  *
  * @property-read Collection<UserMeta> $metas
  * @property-read Collection<Comment> $comments
@@ -95,10 +96,13 @@ class User extends AbstractModel implements WithMetaModelInterface
 
     /**
      * @inheritDoc
+     * @return UserBuilder<static>
      */
     public function newEloquentBuilder($query): UserBuilder
     {
-        return new UserBuilder($query);
+        /** @var UserBuilder<static> $builder */
+        $builder = new UserBuilder($query);
+        return $builder;
     }
 
     /**

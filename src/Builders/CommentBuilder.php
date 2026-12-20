@@ -9,11 +9,16 @@ namespace Dbout\WpOrm\Builders;
 use Dbout\WpOrm\Models\Comment;
 use Illuminate\Database\Eloquent\Collection;
 
+/**
+ * @template TModel of Comment = Comment
+ *
+ * @extends AbstractBuilder<TModel>
+ */
 class CommentBuilder extends AbstractBuilder
 {
     /**
      * @param string $type
-     * @return Collection
+     * @return Collection<int, TModel>
      */
     public function findAllByType(string $type): Collection
     {
