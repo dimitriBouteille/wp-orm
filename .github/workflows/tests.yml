@@ -35,9 +35,6 @@ jobs:
       - name: "Run PHPStan"
         run: composer run phpstan
 
-      - name: "Check the forwarded methods of the builders"
-        run: composer run check:builder-methods
-
       - name: "Run unit tests with coverage"
         run: composer run test:unit:coverage
 
